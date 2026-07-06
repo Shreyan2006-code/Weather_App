@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(155deg, #0b467a, #5c2218);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        width: 350px;
+        background: rgb(246, 246, 246);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 1);
+        text-align: center;
+      }
+
+      header {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .search-box {
+        display: flex;
+        gap: 10px;
+      }
+
+      input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgb(119, 117, 117);
+        font-size: 16px;
+      }
+
+      button {
+        padding: 10px 15px;
+        background: #1d95f7;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #0e5ba2;
+      }
+
+      .weather-card {
+        margin-top: 20px;
+      }
+
+      .weather-card h2 {
+        margin-bottom: 10px;
+      }
+
+      .weather-card h1 {
+        font-size: 50px;
+        color: #1e8ce6;
+        margin-bottom: 15px;
+      }
+
+      .weather-card div {
+        margin: 8px 0;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>Weather App</header>
+
+      <div class="search-box">
+        <input type="search" id="city" placeholder="Enter the city" />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div class="weather-card">
+        <h2 id="cityName">City</h2>
+        <h1 id="temp">--°C</h1>
+
+        <div id="wind">Wind :</div>
+        <div id="humid">Humidity :</div>
+        <div id="pre">Pressure :</div>
+        <div id="feel">Feels Like :</div>
+        <div id="uv">UV : N/A</div>
+      </div>
+    </div>
+
+    <script>
+      const api_key = "6495ee476725805c35f2bab560e6bfdb";
+
+      const srh = document.getElementById("searchBtn");
+
+      srh.addEventListener("click", value);
+
+      async function value() {
+        const city = document.getElementById("city").value.trim();
+
+        if (city == "") {
+          alert("Enter the city name");
+          return;
+        }
+
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${api_key}&units=metric`;
+
+        try {
+          const data = await fetch(url);
+          const weather = await data.json();
+          document.getElementById("cityName").innerText = weather.name;
+          document.getElementById("temp").innerText = weather.main.temp + " °C";
+          document.getElementById("wind").innerText ="Wind : " + weather.wind.speed + " m/s";
+          document.getElementById("humid").innerText ="Humidity : " + weather.main.humidity + " %";
+          document.getElementById("pre").innerText ="Pressure : " + weather.main.pressure + " hPa";
+          document.getElementById("feel").innerText ="Feels Like : " + weather.main.feels_like + " °C";
+          document.getElementById("uv").innerText = "UV : N/A";
+        } catch (error) {
+          alert("Something went wrong!");
+        }
+      }
+    </script>
+  </body>
+</html>
